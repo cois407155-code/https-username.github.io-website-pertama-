@@ -1,0 +1,1805 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lembar Kendali Kegiatan dan Surat</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+  
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .card-shadow {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+      transition: all 0.3s ease;
+    }
+    
+    .card-shadow:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+    
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .btn-success {
+      background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+      color: white;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+    }
+    
+    .btn-success:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(72, 187, 120, 0.5);
+    }
+    
+    .btn-danger {
+      background: linear-gradient(135deg, #fc8181 0%, #f56565 100%);
+      color: white;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(252, 129, 129, 0.4);
+    }
+    
+    .btn-danger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(252, 129, 129, 0.5);
+    }
+    
+    .btn-info {
+      background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+      color: white;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-warning {
+      background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+      color: white;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .input-field {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: #f8fafc;
+    }
+    
+    .input-field:focus {
+      outline: none;
+      border-color: #667eea;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+    
+    .label-text {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #2d3748;
+      font-size: 0.95rem;
+    }
+    
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .modal-box {
+      background: white;
+      border-radius: 24px;
+      max-width: 900px;
+      width: 92%;
+      max-height: 92%;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    .status-badge {
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-block;
+    }
+    
+    .status-selesai {
+      background: #c6f6d5;
+      color: #22543d;
+    }
+    
+    .status-proses {
+      background: #feebc8;
+      color: #c05621;
+    }
+    
+    .status-belum {
+      background: #fed7d7;
+      color: #c53030;
+    }
+    
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+    }
+    
+    .data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 10px;
+    }
+    
+    .data-table thead th {
+      background: #f7fafc;
+      padding: 18px;
+      font-weight: 700;
+      color: #2d3748;
+      text-align: left;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .data-table tbody tr {
+      background: white;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    
+    .data-table tbody tr:hover {
+      background: #f7fafc;
+      transform: scale(1.01);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+    
+    .data-table tbody td {
+      padding: 18px;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .data-table tbody td:first-child {
+      border-left: 1px solid #e2e8f0;
+      border-top-left-radius: 14px;
+      border-bottom-left-radius: 14px;
+    }
+    
+    .data-table tbody td:last-child {
+      border-right: 1px solid #e2e8f0;
+      border-top-right-radius: 14px;
+      border-bottom-right-radius: 14px;
+    }
+    
+    .empty-illustration {
+      text-align: center;
+      padding: 80px 30px;
+      color: #718096;
+    }
+    
+    .empty-icon {
+      font-size: 100px;
+      margin-bottom: 20px;
+      opacity: 0.6;
+    }
+    
+    .spinner {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.8s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .toast-notification {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #2d3748;
+      color: white;
+      padding: 18px 28px;
+      border-radius: 14px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      z-index: 2000;
+      animation: slideInRight 0.4s ease;
+      font-weight: 600;
+    }
+    
+    @keyframes slideInRight {
+      from {
+        transform: translateX(500px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    
+    .tab-button {
+      flex: 1;
+      padding: 14px 24px;
+      font-weight: 700;
+      border-radius: 14px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      color: #4a5568;
+    }
+    
+    .tab-button.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full"><!-- Login Screen -->
+  <div id="loginScreen" class="gradient-bg h-full w-full overflow-auto flex items-center justify-center">
+   <div class="card-shadow p-12 w-full max-w-md">
+    <div class="text-center mb-10">
+     <div class="text-7xl mb-5">
+      📊
+     </div>
+     <h1 id="loginTitle" class="text-2xl font-bold text-gray-800 mb-3 leading-tight">Kartu Kendali Kegiatan dan Surat Masuk</h1>
+     <p id="loginSubtitle" class="text-base text-purple-600 font-bold mb-3">Tim Kelembagaan dan Analisa Jabatan</p>
+     <p class="text-gray-600 font-medium">Silakan login untuk melanjutkan</p>
+    </div>
+    <form id="loginForm">
+     <div class="mb-6"><label for="username" class="label-text">Username</label> <input type="text" id="username" class="input-field" placeholder="Masukkan username" required>
+     </div>
+     <div class="mb-8"><label for="password" class="label-text">Password</label> <input type="password" id="password" class="input-field" placeholder="Masukkan password" required>
+     </div><button type="submit" class="btn-primary w-full"> <span id="loginBtnText">🚀 Masuk</span> </button>
+    </form>
+   </div>
+  </div><!-- Main App -->
+  <div id="mainApp" class="gradient-bg h-full w-full overflow-auto hidden">
+   <div class="w-full max-w-7xl mx-auto p-8"><!-- Header -->
+    <div class="card-shadow p-10 mb-8">
+     <div class="flex justify-between items-center">
+      <div>
+       <h1 id="appTitle" class="text-4xl font-bold text-gray-800 mb-3">Lembar Kendali Kegiatan dan Surat Masuk</h1>
+       <p id="instansiNama" class="text-xl text-purple-600 font-bold">Tim Kelembagaan dan Analisa Jabatan - Bagian Organisasi 2026</p>
+      </div><button id="btnLogout" class="btn-danger"> 🚪 Logout </button>
+     </div>
+    </div><!-- Action Buttons -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8"><button id="btnTambahSurat" class="btn-primary text-lg py-5"> ✉️ Kegiatan Non DPA </button> <button id="btnTambahKegiatan" class="btn-success text-lg py-5"> 📅 Tambah Kegiatan DPA </button> <button id="btnLaporan" class="btn-info text-lg py-5"> �� Laporan Bulanan </button>
+    </div><!-- Tabs -->
+    <div class="card-shadow p-3 mb-8">
+     <div class="flex gap-3"><button id="tabSurat" class="tab-button active"> 📨 Kegiatan Non DPA </button> <button id="tabKegiatan" class="tab-button"> 📅 Kegiatan DPA 2026 </button>
+     </div>
+    </div><!-- Content Surat -->
+    <div id="contentSurat" class="card-shadow p-8">
+     <div id="emptySurat" class="empty-illustration">
+      <div class="empty-icon">
+       📬
+      </div>
+      <h3 class="text-3xl font-bold text-gray-700 mb-3">Belum Ada Kegiatan Non DPA</h3>
+      <p class="text-gray-500 text-lg">Klik tombol "Kegiatan Non DPA" untuk mulai mencatat</p>
+     </div>
+     <div id="tableSurat" class="hidden table-container">
+      <table class="data-table">
+       <thead>
+        <tr>
+         <th>Tgl Terima</th>
+         <th>No. Surat</th>
+         <th>Asal Surat</th>
+         <th>Perihal</th>
+         <th>PIC</th>
+         <th>Status</th>
+         <th>Dokumen</th>
+         <th>Aksi</th>
+        </tr>
+       </thead>
+       <tbody id="tbodySurat"></tbody>
+      </table>
+     </div>
+    </div><!-- Content Kegiatan -->
+    <div id="contentKegiatan" class="card-shadow p-8 hidden"><!-- Info Jadwal -->
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div class="card-shadow p-5 border-l-4 border-green-500">
+       <h4 class="font-bold text-green-700 mb-3 text-lg">📊 Kegiatan Maturitas</h4>
+       <ul class="text-sm space-y-2">
+        <li>• Draft Awal: <strong>19 Jan 2026</strong></li>
+        <li>• Draft Antara: <strong>28 Jan 2026</strong></li>
+        <li>• Draft Akhir: <strong>11 Feb 2026</strong></li>
+       </ul>
+      </div>
+      <div class="card-shadow p-5 border-l-4 border-blue-500">
+       <h4 class="font-bold text-blue-700 mb-3 text-lg">📋 Kegiatan SKJ</h4>
+       <ul class="text-sm space-y-2">
+        <li>• Draft Awal: <strong>1 Apr 2026</strong></li>
+        <li>• Draft Antara: <strong>15 Apr 2026</strong></li>
+        <li>• Draft Akhir: <strong>29 Apr 2026</strong></li>
+       </ul>
+      </div>
+      <div class="card-shadow p-5 border-l-4 border-purple-500">
+       <h4 class="font-bold text-purple-700 mb-3 text-lg">📑 Kegiatan Anjab ABK</h4>
+       <ul class="text-sm space-y-2">
+        <li>• Draft Awal: <strong>3 Jun 2026</strong></li>
+        <li>• Draft Antara: <strong>24 Jun 2026</strong></li>
+        <li>• Draft Akhir: <strong>8 Jul 2026</strong></li>
+       </ul>
+      </div>
+     </div>
+     <div id="emptyKegiatan" class="empty-illustration">
+      <div class="empty-icon">
+       📅
+      </div>
+      <h3 class="text-3xl font-bold text-gray-700 mb-3">Belum Ada Kegiatan</h3>
+      <p class="text-gray-500 text-lg">Klik tombol "Tambah Kegiatan DPA" untuk mulai mencatat</p>
+     </div>
+     <div id="tableKegiatan" class="hidden table-container">
+      <table class="data-table">
+       <thead>
+        <tr>
+         <th>Nama Kegiatan</th>
+         <th>Jenis</th>
+         <th>Tanggal</th>
+         <th>PIC</th>
+         <th>Status</th>
+         <th>Aksi</th>
+        </tr>
+       </thead>
+       <tbody id="tbodyKegiatan"></tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+  </div><!-- Modal Surat -->
+  <div id="modalSurat" class="modal-backdrop hidden">
+   <div class="modal-box p-10">
+    <h2 id="modalSuratTitle" class="text-3xl font-bold text-gray-800 mb-8">Tambah Kegiatan Non DPA</h2>
+    <form id="formSurat">
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div><label for="tanggalTerima" class="label-text">Tanggal Terima</label> <input type="date" id="tanggalTerima" class="input-field" required>
+      </div>
+      <div><label for="tanggalSurat" class="label-text">Tanggal Surat</label> <input type="date" id="tanggalSurat" class="input-field" required>
+      </div>
+     </div>
+     <div class="mb-6"><label for="nomorSurat" class="label-text">Nomor Surat</label> <input type="text" id="nomorSurat" class="input-field" placeholder="Contoh: 123/ABC/2026" required>
+     </div>
+     <div class="mb-6"><label for="asalSurat" class="label-text">Asal Surat</label> <input type="text" id="asalSurat" class="input-field" placeholder="Contoh: Dinas Pendidikan" required>
+     </div>
+     <div class="mb-6"><label for="perihal" class="label-text">Perihal</label> <textarea id="perihal" class="input-field" rows="3" placeholder="Jelaskan perihal surat..." required></textarea>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div><label for="pic" class="label-text">PIC (Person In Charge)</label> <select id="pic" class="input-field" required> <option value="">-- Pilih PIC --</option> <option value="Nurkholis">Nurkholis</option> <option value="Irwan">Irwan</option> <option value="Yevi">Yevi</option> <option value="Janah">Janah</option> <option value="Nisa">Nisa</option> </select>
+      </div>
+      <div><label for="statusTindakLanjut" class="label-text">Status Tindak Lanjut</label> <select id="statusTindakLanjut" class="input-field" required> <option value="Belum Ditindaklanjuti">Belum Ditindaklanjuti</option> <option value="Dalam Proses">Dalam Proses</option> <option value="Selesai">Selesai</option> </select>
+      </div>
+     </div>
+     <div class="mb-6"><label for="disposisi" class="label-text">Disposisi</label> <textarea id="disposisi" class="input-field" rows="2" placeholder="Catatan disposisi..." required></textarea>
+     </div>
+     <div class="mb-6"><label for="keterangan" class="label-text">Keterangan <span class="text-gray-400 text-sm">(Opsional)</span></label> <textarea id="keterangan" class="input-field" rows="2" placeholder="Keterangan tambahan..."></textarea>
+     </div>
+     <div class="mb-6"><label for="linkGoogleDrive" class="label-text">Link Google Drive Dokumen <span class="text-gray-400 text-sm">(Opsional)</span></label> <input type="url" id="linkGoogleDrive" class="input-field" placeholder="https://drive.google.com/file/d/...">
+      <p class="text-xs text-gray-500 mt-2">💡 Pastikan link Google Drive dapat diakses oleh tim</p>
+     </div>
+     <div class="mb-6"><label for="linkUndangan" class="label-text">Link Surat Undangan Pembahasan <span class="text-gray-400 text-sm">(Opsional)</span></label> <input type="url" id="linkUndangan" class="input-field" placeholder="https://drive.google.com/file/d/...">
+      <p class="text-xs text-gray-500 mt-2">��� Link dokumen surat undangan pembahasan</p>
+     </div>
+     <div class="mb-8"><label for="linkNotulensi" class="label-text">Link Dokumen Notulensi <span class="text-gray-400 text-sm">(Opsional)</span></label> <input type="url" id="linkNotulensi" class="input-field" placeholder="https://drive.google.com/file/d/...">
+      <p class="text-xs text-gray-500 mt-2">📝 Link dokumen notulensi pembahasan</p>
+     </div>
+     <div class="flex gap-4"><button type="submit" id="btnSimpanSurat" class="btn-success flex-1"> ���� Simpan </button> <button type="button" id="btnBatalSurat" class="btn-danger flex-1"> ✖️ Batal </button>
+     </div>
+    </form>
+   </div>
+  </div><!-- Modal Detail Surat -->
+  <div id="modalDetailSurat" class="modal-backdrop hidden">
+   <div class="modal-box p-10">
+    <h2 class="text-3xl font-bold text-gray-800 mb-8">Detail Kegiatan Non DPA</h2>
+    <div id="detailSuratContent" class="space-y-5 mb-8"></div>
+    <div class="flex gap-4"><button id="btnEditSurat" class="btn-info flex-1">✏️ Edit</button> <button id="btnHapusSurat" class="btn-danger flex-1">🗑️ Hapus</button> <button id="btnTutupDetailSurat" class="btn-warning flex-1">✖️ Tutup</button>
+    </div>
+   </div>
+  </div><!-- Modal Kegiatan -->
+  <div id="modalKegiatan" class="modal-backdrop hidden">
+   <div class="modal-box p-10">
+    <h2 id="modalKegiatanTitle" class="text-3xl font-bold text-gray-800 mb-8">Tambah Kegiatan DPA 2026</h2>
+    <form id="formKegiatan">
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div><label for="namaKegiatan" class="label-text">Nama Kegiatan</label> <select id="namaKegiatan" class="input-field" required> <option value="">-- Pilih Kegiatan --</option> <option value="Kegiatan Maturitas">Kegiatan Maturitas</option> <option value="Kegiatan SKJ">Kegiatan SKJ</option> <option value="Kegiatan Anjab ABK">Kegiatan Anjab ABK</option> </select>
+      </div>
+      <div><label for="jenisKegiatan" class="label-text">Jenis Kegiatan</label> <select id="jenisKegiatan" class="input-field" required> <option value="">-- Pilih Jenis --</option> <option value="Draft Awal">Draft Awal</option> <option value="Draft Antara">Draft Antara</option> <option value="Draft Akhir">Draft Akhir</option> </select>
+      </div>
+     </div>
+     <div class="mb-6"><label for="tanggalKegiatan" class="label-text">Tanggal Kegiatan</label> <input type="date" id="tanggalKegiatan" class="input-field" required>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div><label for="picKegiatan" class="label-text">PIC (Person In Charge)</label> <select id="picKegiatan" class="input-field" required> <option value="">-- Pilih PIC --</option> <option value="Nurkholis">Nurkholis</option> <option value="Irwan">Irwan</option> <option value="Yevi">Yevi</option> <option value="Janah">Janah</option> <option value="Nisa">Nisa</option> </select>
+      </div>
+      <div><label for="statusKegiatan" class="label-text">Status Kegiatan</label> <select id="statusKegiatan" class="input-field" required> <option value="Belum Dilaksanakan">Belum Dilaksanakan</option> <option value="Dalam Proses">Dalam Proses</option> <option value="Selesai">Selesai</option> </select>
+      </div>
+     </div>
+     <div class="mb-6"><label for="lokasiKegiatan" class="label-text">Lokasi Kegiatan</label> <input type="text" id="lokasiKegiatan" class="input-field" placeholder="Contoh: Ruang Rapat Lantai 3" required>
+     </div>
+     <div class="mb-6"><label for="namaNarasumber" class="label-text">Nama Narasumber <span class="text-gray-400 text-sm">(Opsional)</span></label> <textarea id="namaNarasumber" class="input-field" rows="3" placeholder="Masukkan nama narasumber (pisahkan dengan koma jika lebih dari satu)
+Contoh: Dr. Ahmad Subari, M.Kom, Prof. Siti Rahayu, Ph.D"></textarea>
+      <p class="text-xs text-gray-500 mt-2">💡 Jika ada lebih dari satu narasumber, pisahkan dengan koma</p>
+     </div>
+     <div class="mb-6"><label for="linkUndanganKegiatan" class="label-text">Link Undangan Kegiatan <span class="text-gray-400 text-sm">(Opsional)</span></label> <input type="url" id="linkUndanganKegiatan" class="input-field" placeholder="https://drive.google.com/file/d/...">
+      <p class="text-xs text-gray-500 mt-2">📧 Link dokumen undangan kegiatan di Google Drive</p>
+     </div>
+     <div class="mb-6"><label for="linkOutputKegiatan" class="label-text">Link Output Kegiatan <span class="text-gray-400 text-sm">(Opsional)</span></label> <input type="url" id="linkOutputKegiatan" class="input-field" placeholder="https://drive.google.com/file/d/...">
+      <p class="text-xs text-gray-500 mt-2">📊 Link dokumen output/hasil kegiatan di Google Drive</p>
+     </div>
+     <div class="mb-8"><label for="linkNotulensiKegiatan" class="label-text">Link Notulensi Kegiatan <span class="text-gray-400 text-sm">(Opsional)</span></label> <input type="url" id="linkNotulensiKegiatan" class="input-field" placeholder="https://drive.google.com/file/d/...">
+      <p class="text-xs text-gray-500 mt-2">📝 Link dokumen notulensi kegiatan di Google Drive</p>
+     </div>
+     <div class="flex gap-4"><button type="submit" id="btnSimpanKegiatan" class="btn-success flex-1"> 💾 Simpan </button> <button type="button" id="btnBatalKegiatan" class="btn-danger flex-1"> ✖️ Batal </button>
+     </div>
+    </form>
+   </div>
+  </div><!-- Modal Detail Kegiatan -->
+  <div id="modalDetailKegiatan" class="modal-backdrop hidden">
+   <div class="modal-box p-10">
+    <h2 class="text-3xl font-bold text-gray-800 mb-8">Detail Kegiatan</h2>
+    <div id="detailKegiatanContent" class="space-y-5 mb-8"></div>
+    <div class="flex gap-4"><button id="btnEditKegiatan" class="btn-info flex-1">✏️ Edit</button> <button id="btnHapusKegiatan" class="btn-danger flex-1">🗑️ Hapus</button> <button id="btnTutupDetailKegiatan" class="btn-warning flex-1">✖️ Tutup</button>
+    </div>
+   </div>
+  </div><!-- Modal Laporan -->
+  <div id="modalLaporan" class="modal-backdrop hidden">
+   <div class="modal-box p-10" style="max-width: 1200px;">
+    <div class="flex justify-between items-center mb-8">
+     <h2 class="text-3xl font-bold text-gray-800">📊 Laporan Bulanan 2026</h2><button id="btnTutupLaporan" class="btn-danger">✖️ Tutup</button>
+    </div>
+    <div id="laporanContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+   </div>
+  </div><!-- Toast -->
+  <div id="toast" class="toast-notification hidden"><span id="toastMessage"></span>
+  </div>
+  <script>
+    // Default Config
+    const defaultConfig = {
+      app_title: "Lembar Kendali Kegiatan dan Surat Masuk",
+      instansi_nama: "Tim Kelembagaan dan Analisa Jabatan - Bagian Organisasi 2026"
+    };
+
+    // Global Variables
+    let allData = [];
+    let currentEditItem = null;
+    let currentTab = 'surat';
+
+    // Data Handler
+    const dataHandler = {
+      onDataChanged(data) {
+        allData = data.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        renderCurrentTab();
+      }
+    };
+    
+    // Config Handler
+    async function onConfigChange(config) {
+      document.getElementById('appTitle').textContent = config.app_title || defaultConfig.app_title;
+      document.getElementById('instansiNama').textContent = config.instansi_nama || defaultConfig.instansi_nama;
+      document.getElementById('loginTitle').textContent = config.app_title || defaultConfig.app_title;
+      document.getElementById('loginSubtitle').textContent = config.instansi_nama || defaultConfig.instansi_nama;
+    }
+
+    // Login
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      
+      if (username === 'admin' && password === 'admin123') {
+        localStorage.setItem('isLoggedIn', 'true');
+        showMainApp();
+        showToast('✅ Login berhasil! Selamat datang');
+      } else {
+        showToast('❌ Username atau password salah');
+      }
+    });
+
+    // Logout
+    document.getElementById('btnLogout').addEventListener('click', () => {
+      localStorage.removeItem('isLoggedIn');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('mainApp').classList.add('hidden');
+      document.getElementById('loginForm').reset();
+      showToast('👋 Anda telah logout');
+    });
+
+    // Show Main App
+    function showMainApp() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
+    }
+
+    // Check Login
+    function checkLogin() {
+      if (localStorage.getItem('isLoggedIn') === 'true') {
+        showMainApp();
+      }
+    }
+
+    // Tabs
+    document.getElementById('tabSurat').addEventListener('click', () => {
+      currentTab = 'surat';
+      document.getElementById('tabSurat').classList.add('active');
+      document.getElementById('tabKegiatan').classList.remove('active');
+      document.getElementById('contentSurat').classList.remove('hidden');
+      document.getElementById('contentKegiatan').classList.add('hidden');
+      renderCurrentTab();
+    });
+
+    document.getElementById('tabKegiatan').addEventListener('click', () => {
+      currentTab = 'kegiatan';
+      document.getElementById('tabKegiatan').classList.add('active');
+      document.getElementById('tabSurat').classList.remove('active');
+      document.getElementById('contentKegiatan').classList.remove('hidden');
+      document.getElementById('contentSurat').classList.add('hidden');
+      renderCurrentTab();
+    });
+
+    // Render Current Tab
+    function renderCurrentTab() {
+      if (currentTab === 'surat') {
+        renderSurat();
+      } else {
+        renderKegiatan();
+      }
+    }
+
+    // Render Surat
+    function renderSurat() {
+      const suratData = allData.filter(d => d.nomor_surat);
+      const empty = document.getElementById('emptySurat');
+      const table = document.getElementById('tableSurat');
+      const tbody = document.getElementById('tbodySurat');
+
+      if (suratData.length === 0) {
+        empty.classList.remove('hidden');
+        table.classList.add('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      table.classList.remove('hidden');
+
+      tbody.innerHTML = suratData.map(surat => {
+        const statusClass = surat.status_tindak_lanjut === 'Selesai' ? 'status-selesai' :
+                           surat.status_tindak_lanjut === 'Dalam Proses' ? 'status-proses' : 'status-belum';
+        const dokumenLink = surat.link_google_drive ? 
+          `<a href="${surat.link_google_drive}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="text-blue-600 hover:text-blue-800 font-bold">📄 Lihat</a>` : 
+          '<span class="text-gray-400">-</span>';
+        return `
+          <tr onclick="showDetailSurat('${surat.__backendId}')">
+            <td>${formatDate(surat.tanggal_terima)}</td>
+            <td><strong>${surat.nomor_surat}</strong></td>
+            <td>${surat.asal_surat}</td>
+            <td>${truncate(surat.perihal, 50)}</td>
+            <td><strong>${surat.pic}</strong></td>
+            <td><span class="status-badge ${statusClass}">${surat.status_tindak_lanjut}</span></td>
+            <td>${dokumenLink}</td>
+            <td>
+              <button class="btn-info" onclick="event.stopPropagation(); showDetailSurat('${surat.__backendId}')">
+                👁️ Lihat
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Render Kegiatan
+    function renderKegiatan() {
+      const kegiatanData = allData.filter(d => d.nama_kegiatan);
+      const empty = document.getElementById('emptyKegiatan');
+      const table = document.getElementById('tableKegiatan');
+      const tbody = document.getElementById('tbodyKegiatan');
+
+      if (kegiatanData.length === 0) {
+        empty.classList.remove('hidden');
+        table.classList.add('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      table.classList.remove('hidden');
+
+      tbody.innerHTML = kegiatanData.map(kegiatan => {
+        const statusClass = kegiatan.status_kegiatan === 'Selesai' ? 'status-selesai' :
+                           kegiatan.status_kegiatan === 'Dalam Proses' ? 'status-proses' : 'status-belum';
+        return `
+          <tr onclick="showDetailKegiatan('${kegiatan.__backendId}')">
+            <td><strong>${kegiatan.nama_kegiatan}</strong></td>
+            <td>${kegiatan.jenis_kegiatan}</td>
+            <td>${formatDate(kegiatan.tanggal_kegiatan)}</td>
+            <td><strong>${kegiatan.pic_kegiatan}</strong></td>
+            <td><span class="status-badge ${statusClass}">${kegiatan.status_kegiatan}</span></td>
+            <td>
+              <button class="btn-info" onclick="event.stopPropagation(); showDetailKegiatan('${kegiatan.__backendId}')">
+                👁️ Lihat
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Utilities
+    function formatDate(dateString) {
+      if (!dateString) return '-';
+      const date = new Date(dateString);
+      return `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}/${date.getFullYear()}`;
+    }
+
+    function truncate(text, length) {
+      if (!text) return '-';
+      return text.length > length ? text.substring(0, length) + '...' : text;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+      toastMessage.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 4000);
+    }
+
+    // Modal Actions - Surat
+    document.getElementById('btnTambahSurat').addEventListener('click', () => {
+      currentEditItem = null;
+      document.getElementById('modalSuratTitle').textContent = 'Tambah Kegiatan Non DPA';
+      document.getElementById('formSurat').reset();
+      document.getElementById('tanggalTerima').valueAsDate = new Date();
+      document.getElementById('tanggalSurat').valueAsDate = new Date();
+      document.getElementById('modalSurat').classList.remove('hidden');
+    });
+
+    document.getElementById('btnBatalSurat').addEventListener('click', () => {
+      document.getElementById('modalSurat').classList.add('hidden');
+    });
+
+    // Form Submit - Surat
+    document.getElementById('formSurat').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Check data limit
+      if (allData.length >= 999 && !currentEditItem) {
+        showToast('❌ Batas maksimum 999 data tercapai');
+        return;
+      }
+
+      const btn = document.getElementById('btnSimpanSurat');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Menyimpan...';
+
+      try {
+        const formData = {
+          nomor_surat: document.getElementById('nomorSurat').value.trim(),
+          tanggal_terima: document.getElementById('tanggalTerima').value,
+          tanggal_surat: document.getElementById('tanggalSurat').value,
+          asal_surat: document.getElementById('asalSurat').value.trim(),
+          perihal: document.getElementById('perihal').value.trim(),
+          pic: document.getElementById('pic').value,
+          disposisi: document.getElementById('disposisi').value.trim(),
+          status_tindak_lanjut: document.getElementById('statusTindakLanjut').value,
+          keterangan: document.getElementById('keterangan').value.trim() || '',
+          link_google_drive: document.getElementById('linkGoogleDrive').value.trim() || '',
+          link_undangan: document.getElementById('linkUndangan').value.trim() || '',
+          link_notulensi: document.getElementById('linkNotulensi').value.trim() || '',
+          nama_kegiatan: '',
+          jenis_kegiatan: '',
+          tanggal_kegiatan: '',
+          pic_kegiatan: '',
+          status_kegiatan: '',
+          lokasi_kegiatan: '',
+          nama_narasumber: '',
+          deskripsi_kegiatan: '',
+          created_at: currentEditItem ? currentEditItem.created_at : new Date().toISOString()
+        };
+
+        let result;
+        if (currentEditItem) {
+          result = await window.dataSdk.update({ ...formData, __backendId: currentEditItem.__backendId });
+        } else {
+          result = await window.dataSdk.create(formData);
+        }
+
+        if (result.isOk) {
+          showToast('��� Surat berhasil disimpan');
+          document.getElementById('modalSurat').classList.add('hidden');
+          document.getElementById('formSurat').reset();
+        } else {
+          throw new Error(result.error?.message || 'Gagal menyimpan data');
+        }
+      } catch (error) {
+        showToast('❌ ' + error.message);
+        console.error('Error:', error);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '💾 Simpan';
+      }
+    });
+
+
+
+    // Modal Actions - Kegiatan
+    document.getElementById('btnTambahKegiatan').addEventListener('click', () => {
+      currentEditItem = null;
+      document.getElementById('modalKegiatanTitle').textContent = 'Tambah Kegiatan DPA 2026';
+      document.getElementById('formKegiatan').reset();
+      document.getElementById('tanggalKegiatan').valueAsDate = new Date();
+      document.getElementById('modalKegiatan').classList.remove('hidden');
+    });
+
+    document.getElementById('btnBatalKegiatan').addEventListener('click', () => {
+      document.getElementById('modalKegiatan').classList.add('hidden');
+    });
+
+    // Form Submit - Kegiatan
+    document.getElementById('formKegiatan').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Check data limit
+      if (allData.length >= 999 && !currentEditItem) {
+        showToast('❌ Batas maksimum 999 data tercapai');
+        return;
+      }
+
+      const btn = document.getElementById('btnSimpanKegiatan');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Menyimpan...';
+
+      try {
+        const formData = {
+          nama_kegiatan: document.getElementById('namaKegiatan').value,
+          jenis_kegiatan: document.getElementById('jenisKegiatan').value,
+          tanggal_kegiatan: document.getElementById('tanggalKegiatan').value,
+          pic_kegiatan: document.getElementById('picKegiatan').value,
+          status_kegiatan: document.getElementById('statusKegiatan').value,
+          lokasi_kegiatan: document.getElementById('lokasiKegiatan').value.trim(),
+          nama_narasumber: document.getElementById('namaNarasumber').value.trim(),
+          link_undangan_kegiatan: document.getElementById('linkUndanganKegiatan').value.trim() || '',
+          link_output_kegiatan: document.getElementById('linkOutputKegiatan').value.trim() || '',
+          link_notulensi_kegiatan: document.getElementById('linkNotulensiKegiatan').value.trim() || '',
+          nomor_surat: '',
+          tanggal_terima: '',
+          tanggal_surat: '',
+          asal_surat: '',
+          perihal: '',
+          pic: '',
+          disposisi: '',
+          status_tindak_lanjut: '',
+          keterangan: '',
+          created_at: currentEditItem ? currentEditItem.created_at : new Date().toISOString()
+        };
+
+        let result;
+        if (currentEditItem) {
+          result = await window.dataSdk.update({ ...formData, __backendId: currentEditItem.__backendId });
+        } else {
+          result = await window.dataSdk.create(formData);
+        }
+
+        if (result.isOk) {
+          showToast('��� Kegiatan berhasil disimpan');
+          document.getElementById('modalKegiatan').classList.add('hidden');
+          document.getElementById('formKegiatan').reset();
+        } else {
+          throw new Error(result.error?.message || 'Gagal menyimpan data');
+        }
+      } catch (error) {
+        showToast('❌ ' + error.message);
+        console.error('Error:', error);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '💾 Simpan';
+      }
+    });
+
+    // Show Detail Surat
+    function showDetailSurat(id) {
+      const surat = allData.find(d => d.__backendId === id);
+      if (!surat) return;
+
+      currentEditItem = surat;
+      const statusClass = surat.status_tindak_lanjut === 'Selesai' ? 'status-selesai' :
+                         surat.status_tindak_lanjut === 'Dalam Proses' ? 'status-proses' : 'status-belum';
+
+      const dokumenLinkHtml = surat.link_google_drive ? 
+        `<a href="${surat.link_google_drive}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 font-bold text-lg">
+          📄 Buka Dokumen di Google Drive
+        </a>` : 
+        '<p class="text-lg text-gray-400">Tidak ada dokumen</p>';
+
+      const undanganLinkHtml = surat.link_undangan ? 
+        `<a href="${surat.link_undangan}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 font-bold text-lg">
+          📧 Buka Surat Undangan
+        </a>` : 
+        '<p class="text-lg text-gray-400">Tidak ada dokumen</p>';
+
+      const notulensiLinkHtml = surat.link_notulensi ? 
+        `<a href="${surat.link_notulensi}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 font-bold text-lg">
+          📝 Buka Notulensi
+        </a>` : 
+        '<p class="text-lg text-gray-400">Tidak ada dokumen</p>';
+
+      document.getElementById('detailSuratContent').innerHTML = `
+        <div class="grid grid-cols-2 gap-5">
+          <div><p class="text-sm text-gray-500 font-bold">Tanggal Terima</p><p class="text-lg">${formatDate(surat.tanggal_terima)}</p></div>
+          <div><p class="text-sm text-gray-500 font-bold">Tanggal Surat</p><p class="text-lg">${formatDate(surat.tanggal_surat)}</p></div>
+        </div>
+        <div><p class="text-sm text-gray-500 font-bold">Nomor Surat</p><p class="text-xl font-bold">${surat.nomor_surat}</p></div>
+        <div><p class="text-sm text-gray-500 font-bold">Asal Surat</p><p class="text-lg">${surat.asal_surat}</p></div>
+        <div><p class="text-sm text-gray-500 font-bold">Perihal</p><p class="text-lg">${surat.perihal}</p></div>
+        <div><p class="text-sm text-gray-500 font-bold">PIC</p><p class="text-lg font-bold">${surat.pic}</p></div>
+        <div><p class="text-sm text-gray-500 font-bold">Disposisi</p><p class="text-lg">${surat.disposisi}</p></div>
+        <div><p class="text-sm text-gray-500 font-bold">Status</p><span class="status-badge ${statusClass}">${surat.status_tindak_lanjut}</span></div>
+        <div><p class="text-sm text-gray-500 font-bold">Keterangan</p><p class="text-lg">${surat.keterangan || '-'}</p></div>
+        <div><p class="text-sm text-gray-500 font-bold">Dokumen Google Drive</p>${dokumenLinkHtml}</div>
+        <div><p class="text-sm text-gray-500 font-bold">Surat Undangan Pembahasan</p>${undanganLinkHtml}</div>
+        <div><p class="text-sm text-gray-500 font-bold">Dokumen Notulensi</p>${notulensiLinkHtml}</div>
+      `;
+
+      document.getElementById('modalDetailSurat').classList.remove('hidden');
+    }
+
+    // Show Detail Kegiatan
+    function showDetailKegiatan(id) {
+      const kegiatan = allData.find(d => d.__backendId === id);
+      if (!kegiatan) return;
+
+      currentEditItem = kegiatan;
+      const statusClass = kegiatan.status_kegiatan === 'Selesai' ? 'status-selesai' :
+                         kegiatan.status_kegiatan === 'Dalam Proses' ? 'status-proses' : 'status-belum';
+
+      const undanganKegiatanHtml = kegiatan.link_undangan_kegiatan ? 
+        `<a href="${kegiatan.link_undangan_kegiatan}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 font-bold text-lg">
+          📧 Buka Undangan Kegiatan
+        </a>` : 
+        '<p class="text-lg text-gray-400">Tidak ada dokumen</p>';
+
+      const outputKegiatanHtml = kegiatan.link_output_kegiatan ? 
+        `<a href="${kegiatan.link_output_kegiatan}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 font-bold text-lg">
+          📊 Buka Output Kegiatan
+        </a>` : 
+        '<p class="text-lg text-gray-400">Tidak ada dokumen</p>';
+
+      const notulensiKegiatanHtml = kegiatan.link_notulensi_kegiatan ? 
+        `<a href="${kegiatan.link_notulensi_kegiatan}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 font-bold text-lg">
+          📝 Buka Notulensi Kegiatan
+        </a>` : 
+        '<p class="text-lg text-gray-400">Tidak ada dokumen</p>';
+
+      document.getElementById('detailKegiatanContent').innerHTML = `
+        <div><p class="text-sm text-gray-500 font-bold">Nama Kegiatan</p><p class="text-xl font-bold">${kegiatan.nama_kegiatan}</p></div>
+        <div class="grid grid-cols-2 gap-5">
+          <div><p class="text-sm text-gray-500 font-bold">Jenis</p><p class="text-lg">${kegiatan.jenis_kegiatan}</p></div>
+          <div><p class="text-sm text-gray-500 font-bold">Tanggal</p><p class="text-lg">${formatDate(kegiatan.tanggal_kegiatan)}</p></div>
+        </div>
+        <div class="grid grid-cols-2 gap-5">
+          <div><p class="text-sm text-gray-500 font-bold">PIC</p><p class="text-lg font-bold">${kegiatan.pic_kegiatan}</p></div>
+          <div><p class="text-sm text-gray-500 font-bold">Status</p><span class="status-badge ${statusClass}">${kegiatan.status_kegiatan}</span></div>
+        </div>
+        <div><p class="text-sm text-gray-500 font-bold">Lokasi</p><p class="text-lg">${kegiatan.lokasi_kegiatan}</p></div>
+        <div><p class="text-sm text-gray-500 font-bold">Narasumber</p><p class="text-lg">${kegiatan.nama_narasumber || '-'}</p></div>
+        <div><p class="text-sm text-gray-500 font-bold">Undangan Kegiatan</p>${undanganKegiatanHtml}</div>
+        <div><p class="text-sm text-gray-500 font-bold">Output Kegiatan</p>${outputKegiatanHtml}</div>
+        <div><p class="text-sm text-gray-500 font-bold">Notulensi Kegiatan</p>${notulensiKegiatanHtml}</div>
+      `;
+
+      document.getElementById('modalDetailKegiatan').classList.remove('hidden');
+    }
+
+    // Close Detail Modals
+    document.getElementById('btnTutupDetailSurat').addEventListener('click', () => {
+      document.getElementById('modalDetailSurat').classList.add('hidden');
+    });
+
+    document.getElementById('btnTutupDetailKegiatan').addEventListener('click', () => {
+      document.getElementById('modalDetailKegiatan').classList.add('hidden');
+    });
+
+    // Edit Buttons
+    document.getElementById('btnEditSurat').addEventListener('click', () => {
+      if (!currentEditItem) return;
+      document.getElementById('modalDetailSurat').classList.add('hidden');
+      document.getElementById('modalSuratTitle').textContent = 'Edit Kegiatan Non DPA';
+      document.getElementById('tanggalTerima').value = currentEditItem.tanggal_terima;
+      document.getElementById('tanggalSurat').value = currentEditItem.tanggal_surat;
+      document.getElementById('nomorSurat').value = currentEditItem.nomor_surat;
+      document.getElementById('asalSurat').value = currentEditItem.asal_surat;
+      document.getElementById('perihal').value = currentEditItem.perihal;
+      document.getElementById('pic').value = currentEditItem.pic;
+      document.getElementById('disposisi').value = currentEditItem.disposisi;
+      document.getElementById('statusTindakLanjut').value = currentEditItem.status_tindak_lanjut;
+      document.getElementById('keterangan').value = currentEditItem.keterangan;
+      document.getElementById('linkGoogleDrive').value = currentEditItem.link_google_drive || '';
+      document.getElementById('linkUndangan').value = currentEditItem.link_undangan || '';
+      document.getElementById('linkNotulensi').value = currentEditItem.link_notulensi || '';
+      document.getElementById('modalSurat').classList.remove('hidden');
+    });
+
+    document.getElementById('btnEditKegiatan').addEventListener('click', () => {
+      if (!currentEditItem) return;
+      document.getElementById('modalDetailKegiatan').classList.add('hidden');
+      document.getElementById('modalKegiatanTitle').textContent = 'Edit Kegiatan';
+      document.getElementById('namaKegiatan').value = currentEditItem.nama_kegiatan;
+      document.getElementById('jenisKegiatan').value = currentEditItem.jenis_kegiatan;
+      document.getElementById('tanggalKegiatan').value = currentEditItem.tanggal_kegiatan;
+      document.getElementById('picKegiatan').value = currentEditItem.pic_kegiatan;
+      document.getElementById('statusKegiatan').value = currentEditItem.status_kegiatan;
+      document.getElementById('lokasiKegiatan').value = currentEditItem.lokasi_kegiatan;
+      document.getElementById('namaNarasumber').value = currentEditItem.nama_narasumber || '';
+      document.getElementById('linkUndanganKegiatan').value = currentEditItem.link_undangan_kegiatan || '';
+      document.getElementById('linkOutputKegiatan').value = currentEditItem.link_output_kegiatan || '';
+      document.getElementById('linkNotulensiKegiatan').value = currentEditItem.link_notulensi_kegiatan || '';
+      document.getElementById('modalKegiatan').classList.remove('hidden');
+    });
+
+    // Delete Buttons
+    document.getElementById('btnHapusSurat').addEventListener('click', async () => {
+      if (!currentEditItem) return;
+      const btn = document.getElementById('btnHapusSurat');
+      
+      if (btn.textContent.includes('Konfirmasi')) {
+        btn.disabled = true;
+        const result = await window.dataSdk.delete(currentEditItem);
+        btn.disabled = false;
+        
+        if (result.isOk) {
+          showToast('✅ Surat berhasil dihapus');
+          document.getElementById('modalDetailSurat').classList.add('hidden');
+        } else {
+          showToast('❌ Gagal menghapus surat');
+          btn.textContent = '����️ Hapus';
+        }
+      } else {
+        btn.textContent = '⚠️ Konfirmasi Hapus?';
+        setTimeout(() => btn.textContent = '🗑️ Hapus', 3000);
+      }
+    });
+
+    document.getElementById('btnHapusKegiatan').addEventListener('click', async () => {
+      if (!currentEditItem) return;
+      const btn = document.getElementById('btnHapusKegiatan');
+      
+      if (btn.textContent.includes('Konfirmasi')) {
+        btn.disabled = true;
+        const result = await window.dataSdk.delete(currentEditItem);
+        btn.disabled = false;
+        
+        if (result.isOk) {
+          showToast('✅ Kegiatan berhasil dihapus');
+          document.getElementById('modalDetailKegiatan').classList.add('hidden');
+        } else {
+          showToast('❌ Gagal menghapus kegiatan');
+          btn.textContent = '🗑️ Hapus';
+        }
+      } else {
+        btn.textContent = '⚠️ Konfirmasi Hapus?';
+        setTimeout(() => btn.textContent = '🗑️ Hapus', 3000);
+      }
+    });
+
+    // Laporan Bulanan
+    document.getElementById('btnLaporan').addEventListener('click', () => {
+      document.getElementById('modalLaporan').classList.remove('hidden');
+      renderLaporan();
+    });
+
+    document.getElementById('btnTutupLaporan').addEventListener('click', () => {
+      document.getElementById('modalLaporan').classList.add('hidden');
+    });
+
+    function renderLaporan() {
+      const months = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+
+      const year = 2026;
+      const laporanContainer = document.getElementById('laporanContainer');
+
+      const laporanHtml = months.map((month, index) => {
+        const monthNumber = index + 1;
+        const kegiatanData = allData.filter(d => {
+          if (!d.tanggal_kegiatan) return false;
+          const date = new Date(d.tanggal_kegiatan);
+          return date.getMonth() === index && date.getFullYear() === year;
+        });
+
+        const suratData = allData.filter(d => {
+          if (!d.tanggal_terima) return false;
+          const date = new Date(d.tanggal_terima);
+          return date.getMonth() === index && date.getFullYear() === year;
+        });
+
+        const totalKegiatan = kegiatanData.length;
+        const totalSurat = suratData.length;
+        const total = totalKegiatan + totalSurat;
+
+        return `
+          <div class="card-shadow p-6 border-l-4 border-purple-500">
+            <div class="flex justify-between items-center mb-4">
+              <div>
+                <h3 class="text-xl font-bold text-gray-800">${month} ${year}</h3>
+                <p class="text-sm text-gray-600 mt-1">
+                  <span class="font-bold text-green-600">${totalKegiatan} Kegiatan DPA</span> • 
+                  <span class="font-bold text-blue-600">${totalSurat} Kegiatan Non DPA</span>
+                </p>
+              </div>
+              <div class="text-3xl font-bold text-purple-600">${total}</div>
+            </div>
+            <button onclick="downloadLaporanKegiatan(${monthNumber}, ${year})" class="btn-primary w-full">
+              📥 Unduh Laporan Kegiatan DPA
+            </button>
+            <button onclick="downloadLaporanSurat(${monthNumber}, ${year})" class="btn-success w-full mt-2">
+              📥 Unduh Laporan Kegiatan Non DPA
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      laporanContainer.innerHTML = laporanHtml;
+    }
+
+    function downloadLaporanKegiatan(month, year) {
+      const monthNames = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+
+      const kegiatanData = allData.filter(d => {
+        if (!d.tanggal_kegiatan) return false;
+        const date = new Date(d.tanggal_kegiatan);
+        return date.getMonth() === (month - 1) && date.getFullYear() === year;
+      });
+
+      if (kegiatanData.length === 0) {
+        showToast('❌ Tidak ada data kegiatan DPA untuk bulan ini');
+        return;
+      }
+
+      // Create CSV content
+      let csvContent = '\uFEFF'; // BOM for UTF-8
+      csvContent += 'LAPORAN KEGIATAN DPA\n';
+      csvContent += `Bulan: ${monthNames[month - 1]} ${year}\n`;
+      csvContent += `Instansi: ${document.getElementById('instansiNama').textContent}\n\n`;
+      
+      csvContent += 'No,Nama Kegiatan,Jenis,Tanggal,PIC,Status,Lokasi,Narasumber,Link Undangan,Link Output,Link Notulensi\n';
+
+      kegiatanData.forEach((k, index) => {
+        const row = [
+          index + 1,
+          `"${k.nama_kegiatan || ''}"`,
+          `"${k.jenis_kegiatan || ''}"`,
+          formatDate(k.tanggal_kegiatan),
+          `"${k.pic_kegiatan || ''}"`,
+          `"${k.status_kegiatan || ''}"`,
+          `"${k.lokasi_kegiatan || ''}"`,
+          `"${k.nama_narasumber || '-'}"`,
+          `"${k.link_undangan_kegiatan || '-'}"`,
+          `"${k.link_output_kegiatan || '-'}"`,
+          `"${k.link_notulensi_kegiatan || '-'}"`
+        ];
+        csvContent += row.join(',') + '\n';
+      });
+
+      // Download
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Laporan_Kegiatan_DPA_${monthNames[month - 1]}_${year}.csv`;
+      link.click();
+      
+      showToast(`✅ Laporan Kegiatan DPA ${monthNames[month - 1]} berhasil diunduh`);
+    }
+
+    function downloadLaporanSurat(month, year) {
+      const monthNames = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+
+      const suratData = allData.filter(d => {
+        if (!d.tanggal_terima) return false;
+        const date = new Date(d.tanggal_terima);
+        return date.getMonth() === (month - 1) && date.getFullYear() === year;
+      });
+
+      if (suratData.length === 0) {
+        showToast('❌ Tidak ada data kegiatan Non DPA untuk bulan ini');
+        return;
+      }
+
+      // Create CSV content
+      let csvContent = '\uFEFF'; // BOM for UTF-8
+      csvContent += 'LAPORAN KEGIATAN NON DPA\n';
+      csvContent += `Bulan: ${monthNames[month - 1]} ${year}\n`;
+      csvContent += `Instansi: ${document.getElementById('instansiNama').textContent}\n\n`;
+      
+      csvContent += 'No,Tanggal Terima,Tanggal Surat,Nomor Surat,Asal Surat,Perihal,PIC,Disposisi,Status,Keterangan,Link Dokumen,Link Undangan,Link Notulensi\n';
+
+      suratData.forEach((s, index) => {
+        const row = [
+          index + 1,
+          formatDate(s.tanggal_terima),
+          formatDate(s.tanggal_surat),
+          `"${s.nomor_surat || ''}"`,
+          `"${s.asal_surat || ''}"`,
+          `"${s.perihal || ''}"`,
+          `"${s.pic || ''}"`,
+          `"${s.disposisi || ''}"`,
+          `"${s.status_tindak_lanjut || ''}"`,
+          `"${s.keterangan || '-'}"`,
+          `"${s.link_google_drive || '-'}"`,
+          `"${s.link_undangan || '-'}"`,
+          `"${s.link_notulensi || '-'}"`
+        ];
+        csvContent += row.join(',') + '\n';
+      });
+
+      // Download
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Laporan_Kegiatan_Non_DPA_${monthNames[month - 1]}_${year}.csv`;
+      link.click();
+      
+      showToast(`✅ Laporan Kegiatan Non DPA ${monthNames[month - 1]} berhasil diunduh`);
+    }
+
+    // Initialize
+    async function init() {
+      checkLogin();
+
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          showToast('❌ Gagal menginisialisasi aplikasi');
+          console.error('Data SDK init error:', result.error);
+        }
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities: () => ({
+            recolorables: [],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ["app_title", config.app_title || defaultConfig.app_title],
+            ["instansi_nama", config.instansi_nama || defaultConfig.instansi_nama]
+          ])
+        });
+      }
+    }
+    init();
+  </script>
+  <!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kumpulan Perda &amp; Perbup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #1e3a5f 0%, #0d1b2a 100%);
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+    .badge-perda {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    }
+    .badge-perbup {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    }
+    .modal-overlay {
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    }
+    .status-berlaku {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .status-dicabut {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .status-diubah {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.3s ease forwards;
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-track {
+      background: #1e3a5f;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #f59e0b;
+      border-radius: 3px;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="h-full overflow-auto gradient-bg scrollbar-thin"><!-- Header -->
+   <header class="sticky top-0 z-40 bg-opacity-95 backdrop-blur-sm" style="background: rgba(13, 27, 42, 0.95);">
+    <div class="max-w-6xl mx-auto px-4 py-4">
+     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+       <h1 id="app-title" class="text-2xl sm:text-3xl font-bold text-amber-400">📜 Kumpulan Perda &amp; Perbup</h1>
+       <p id="app-subtitle" class="text-slate-300 text-sm mt-1">Sistem Informasi Peraturan Daerah</p>
+      </div><button id="btn-add" class="btn-primary text-white font-semibold px-5 py-2.5 rounded-lg shadow-lg flex items-center gap-2 justify-center"> <span class="text-xl">+</span> Tambah Peraturan </button>
+     </div><!-- Search & Filter -->
+     <div class="mt-4 flex flex-col sm:flex-row gap-3">
+      <div class="flex-1 relative"><input type="text" id="search-input" placeholder="Cari nomor, judul, atau tentang..." class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2.5 pl-10 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400"> <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+      </div><select id="filter-type" class="bg-slate-800 border border-slate-600 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"> <option value="all">Semua Jenis</option> <option value="perda">Perda</option> <option value="perbup">Perbup</option> </select> <select id="filter-status" class="bg-slate-800 border border-slate-600 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"> <option value="all">Semua Status</option> <option value="berlaku">Berlaku</option> <option value="dicabut">Dicabut</option> <option value="diubah">Diubah</option> </select>
+     </div>
+    </div>
+   </header><!-- Stats -->
+   <div class="max-w-6xl mx-auto px-4 py-4">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+     <div class="bg-slate-800 bg-opacity-50 rounded-xl p-4 text-center border border-slate-700">
+      <div id="stat-total" class="text-2xl font-bold text-amber-400">
+       0
+      </div>
+      <div class="text-slate-300 text-sm">
+       Total Peraturan
+      </div>
+     </div>
+     <div class="bg-slate-800 bg-opacity-50 rounded-xl p-4 text-center border border-slate-700">
+      <div id="stat-perda" class="text-2xl font-bold text-emerald-400">
+       0
+      </div>
+      <div class="text-slate-300 text-sm">
+       Perda
+      </div>
+     </div>
+     <div class="bg-slate-800 bg-opacity-50 rounded-xl p-4 text-center border border-slate-700">
+      <div id="stat-perbup" class="text-2xl font-bold text-blue-400">
+       0
+      </div>
+      <div class="text-slate-300 text-sm">
+       Perbup
+      </div>
+     </div>
+     <div class="bg-slate-800 bg-opacity-50 rounded-xl p-4 text-center border border-slate-700">
+      <div id="stat-berlaku" class="text-2xl font-bold text-green-400">
+       0
+      </div>
+      <div class="text-slate-300 text-sm">
+       Berlaku
+      </div>
+     </div>
+    </div>
+   </div><!-- Content -->
+   <main class="max-w-6xl mx-auto px-4 pb-8">
+    <div id="regulations-list" class="grid gap-4"><!-- Empty state -->
+     <div id="empty-state" class="text-center py-16">
+      <div class="text-6xl mb-4">
+       📋
+      </div>
+      <h3 class="text-xl font-semibold text-slate-300 mb-2">Belum Ada Peraturan</h3>
+      <p class="text-slate-400 mb-6">Klik tombol "Tambah Peraturan" untuk menambahkan Perda atau Perbup baru</p>
+     </div>
+    </div>
+   </main><!-- Modal Add/Edit -->
+   <div id="modal" class="fixed inset-0 z-50 hidden">
+    <div class="modal-overlay absolute inset-0" id="modal-backdrop"></div>
+    <div class="relative h-full flex items-center justify-center p-4">
+     <div class="bg-slate-800 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90%] overflow-y-auto animate-fadeIn">
+      <div class="sticky top-0 bg-slate-800 px-6 py-4 border-b border-slate-700 flex items-center justify-between">
+       <h2 id="modal-title" class="text-xl font-bold text-amber-400">Tambah Peraturan</h2><button id="btn-close-modal" class="text-slate-400 hover:text-white text-2xl">×</button>
+      </div>
+      <form id="form-regulation" class="p-6 space-y-4"><input type="hidden" id="edit-id">
+       <div><label class="block text-slate-300 text-sm font-medium mb-1">Jenis Peraturan *</label> <select id="input-type" required class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"> <option value="">Pilih Jenis</option> <option value="perda">Peraturan Daerah (Perda)</option> <option value="perbup">Peraturan Bupati (Perbup)</option> </select>
+       </div>
+       <div class="grid grid-cols-2 gap-4">
+        <div><label class="block text-slate-300 text-sm font-medium mb-1">Nomor *</label> <input type="text" id="input-nomor" required placeholder="Contoh: 5" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-400">
+        </div>
+        <div><label class="block text-slate-300 text-sm font-medium mb-1">Tahun *</label> <input type="text" id="input-tahun" required placeholder="Contoh: 2024" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-400">
+        </div>
+       </div>
+       <div><label class="block text-slate-300 text-sm font-medium mb-1">Judul Peraturan *</label> <input type="text" id="input-judul" required placeholder="Masukkan judul lengkap peraturan" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-400">
+       </div>
+       <div><label class="block text-slate-300 text-sm font-medium mb-1">Tentang *</label> <textarea id="input-tentang" required rows="3" placeholder="Ringkasan isi peraturan" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-400 resize-none"></textarea>
+       </div>
+       <div><label class="block text-slate-300 text-sm font-medium mb-1">Link Google Drive</label> <input type="url" id="input-gdrive" placeholder="https://drive.google.com/..." class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-400">
+       </div>
+       <div class="grid grid-cols-2 gap-4">
+        <div><label class="block text-slate-300 text-sm font-medium mb-1">Tanggal Ditetapkan</label> <input type="date" id="input-tanggal" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+        </div>
+        <div><label class="block text-slate-300 text-sm font-medium mb-1">Status</label> <select id="input-status" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"> <option value="berlaku">Berlaku</option> <option value="dicabut">Dicabut</option> <option value="diubah">Diubah</option> </select>
+        </div>
+       </div>
+       <div class="flex gap-3 pt-4"><button type="button" id="btn-cancel" class="flex-1 bg-slate-600 hover:bg-slate-500 text-white font-semibold py-2.5 rounded-lg transition"> Batal </button> <button type="submit" id="btn-submit" class="flex-1 btn-primary text-white font-semibold py-2.5 rounded-lg transition"> Simpan </button>
+       </div>
+      </form>
+     </div>
+    </div>
+   </div><!-- Delete Confirmation Modal -->
+   <div id="delete-modal" class="fixed inset-0 z-50 hidden">
+    <div class="modal-overlay absolute inset-0" id="delete-modal-backdrop"></div>
+    <div class="relative h-full flex items-center justify-center p-4">
+     <div class="bg-slate-800 rounded-2xl shadow-2xl w-full max-w-sm animate-fadeIn p-6 text-center">
+      <div class="text-5xl mb-4">
+       ⚠️
+      </div>
+      <h3 class="text-xl font-bold text-white mb-2">Hapus Peraturan?</h3>
+      <p id="delete-message" class="text-slate-400 mb-6">Peraturan ini akan dihapus secara permanen.</p>
+      <div class="flex gap-3"><button id="btn-cancel-delete" class="flex-1 bg-slate-600 hover:bg-slate-500 text-white font-semibold py-2.5 rounded-lg transition"> Batal </button> <button id="btn-confirm-delete" class="flex-1 bg-red-600 hover:bg-red-500 text-white font-semibold py-2.5 rounded-lg transition"> Hapus </button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Toast -->
+   <div id="toast" class="fixed bottom-4 right-4 z-50 hidden">
+    <div class="bg-slate-800 border border-slate-600 rounded-lg px-4 py-3 shadow-lg flex items-center gap-3"><span id="toast-icon">✅</span> <span id="toast-message" class="text-white">Berhasil!</span>
+    </div>
+   </div><!-- Limit Warning -->
+   <div id="limit-warning" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div class="bg-amber-600 text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-3"><span>⚠️</span> <span>Batas maksimum 999 peraturan telah tercapai!</span>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      app_title: 'Kumpulan Perda & Perbup',
+      subtitle: 'Sistem Informasi Peraturan Daerah',
+      background_color: '#0d1b2a',
+      surface_color: '#1e3a5f',
+      text_color: '#f8fafc',
+      primary_color: '#f59e0b',
+      secondary_color: '#334155'
+    };
+
+    let config = { ...defaultConfig };
+    let regulations = [];
+    let deleteTarget = null;
+    let isSubmitting = false;
+
+    // DOM Elements
+    const modal = document.getElementById('modal');
+    const deleteModal = document.getElementById('delete-modal');
+    const form = document.getElementById('form-regulation');
+    const searchInput = document.getElementById('search-input');
+    const filterType = document.getElementById('filter-type');
+    const filterStatus = document.getElementById('filter-status');
+
+    // Initialize Element SDK
+    async function initElementSdk() {
+      if (window.elementSdk) {
+        await window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (newConfig) => {
+            config = { ...defaultConfig, ...newConfig };
+            applyConfig();
+          },
+          mapToCapabilities: (cfg) => ({
+            recolorables: [
+              {
+                get: () => cfg.background_color || defaultConfig.background_color,
+                set: (v) => window.elementSdk.setConfig({ background_color: v })
+              },
+              {
+                get: () => cfg.surface_color || defaultConfig.surface_color,
+                set: (v) => window.elementSdk.setConfig({ surface_color: v })
+              },
+              {
+                get: () => cfg.text_color || defaultConfig.text_color,
+                set: (v) => window.elementSdk.setConfig({ text_color: v })
+              },
+              {
+                get: () => cfg.primary_color || defaultConfig.primary_color,
+                set: (v) => window.elementSdk.setConfig({ primary_color: v })
+              },
+              {
+                get: () => cfg.secondary_color || defaultConfig.secondary_color,
+                set: (v) => window.elementSdk.setConfig({ secondary_color: v })
+              }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ['app_title', cfg.app_title || defaultConfig.app_title],
+            ['subtitle', cfg.subtitle || defaultConfig.subtitle]
+          ])
+        });
+      }
+    }
+
+    function applyConfig() {
+      document.getElementById('app-title').textContent = '📜 ' + (config.app_title || defaultConfig.app_title);
+      document.getElementById('app-subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+      
+      const wrapper = document.getElementById('app-wrapper');
+      wrapper.style.background = `linear-gradient(135deg, ${config.surface_color || defaultConfig.surface_color} 0%, ${config.background_color || defaultConfig.background_color} 100%)`;
+      
+      document.querySelectorAll('.btn-primary').forEach(btn => {
+        btn.style.background = `linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, ${config.primary_color || defaultConfig.primary_color}dd 100%)`;
+      });
+    }
+
+    // Initialize Data SDK
+    const dataHandler = {
+      onDataChanged(data) {
+        regulations = data || [];
+        renderRegulations();
+        updateStats();
+      }
+    };
+
+    async function initDataSdk() {
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          showToast('Gagal memuat data', '❌');
+        }
+      }
+    }
+
+    // Render regulations
+    function renderRegulations() {
+      const list = document.getElementById('regulations-list');
+      const emptyState = document.getElementById('empty-state');
+      const searchTerm = searchInput.value.toLowerCase();
+      const typeFilter = filterType.value;
+      const statusFilter = filterStatus.value;
+
+      let filtered = regulations.filter(reg => {
+        const matchSearch = !searchTerm || 
+          reg.nomor?.toLowerCase().includes(searchTerm) ||
+          reg.judul?.toLowerCase().includes(searchTerm) ||
+          reg.tentang?.toLowerCase().includes(searchTerm);
+        const matchType = typeFilter === 'all' || reg.type === typeFilter;
+        const matchStatus = statusFilter === 'all' || reg.status === statusFilter;
+        return matchSearch && matchType && matchStatus;
+      });
+
+      // Sort by year and number descending
+      filtered.sort((a, b) => {
+        if (b.tahun !== a.tahun) return (b.tahun || '').localeCompare(a.tahun || '');
+        return (b.nomor || '').localeCompare(a.nomor || '');
+      });
+
+      // Clear existing cards but keep empty state
+      Array.from(list.children).forEach(child => {
+        if (child.id !== 'empty-state') child.remove();
+      });
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        filtered.forEach(reg => {
+          const card = createRegulationCard(reg);
+          list.appendChild(card);
+        });
+      }
+    }
+
+    function createRegulationCard(reg) {
+      const card = document.createElement('div');
+      card.className = 'bg-slate-800 bg-opacity-60 rounded-xl p-5 border border-slate-700 card-hover animate-fadeIn';
+      card.dataset.id = reg.__backendId;
+
+      const typeLabel = reg.type === 'perda' ? 'PERDA' : 'PERBUP';
+      const badgeClass = reg.type === 'perda' ? 'badge-perda' : 'badge-perbup';
+      const statusClass = `status-${reg.status || 'berlaku'}`;
+      const statusLabel = (reg.status || 'berlaku').charAt(0).toUpperCase() + (reg.status || 'berlaku').slice(1);
+
+      card.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="${badgeClass} text-white text-xs font-bold px-3 py-1 rounded-full">${typeLabel}</span>
+            <span class="${statusClass} text-xs font-semibold px-3 py-1 rounded-full">${statusLabel}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="btn-edit text-slate-400 hover:text-amber-400 p-1.5 rounded-lg hover:bg-slate-700 transition" title="Edit">✏️</button>
+            <button class="btn-delete text-slate-400 hover:text-red-400 p-1.5 rounded-lg hover:bg-slate-700 transition" title="Hapus">🗑️</button>
+          </div>
+        </div>
+        <h3 class="text-white font-bold text-lg mb-1">
+          ${typeLabel} Nomor ${reg.nomor || '-'} Tahun ${reg.tahun || '-'}
+        </h3>
+        <p class="text-amber-400 font-medium mb-2">${reg.judul || '-'}</p>
+        <p class="text-slate-400 text-sm mb-3">${reg.tentang || '-'}</p>
+        <div class="flex items-center gap-3 flex-wrap">
+          ${reg.tanggal_ditetapkan ? `<p class="text-slate-500 text-xs">📅 Ditetapkan: ${formatDate(reg.tanggal_ditetapkan)}</p>` : ''}
+          ${reg.link_gdrive ? `<a href="${reg.link_gdrive}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium text-blue-400 hover:text-blue-300 bg-blue-900 bg-opacity-30 px-3 py-1.5 rounded-lg hover:bg-opacity-50 transition">📁 Lihat Dokumen</a>` : ''}
+        </div>
+      `;
+
+      card.querySelector('.btn-edit').addEventListener('click', () => openEditModal(reg));
+      card.querySelector('.btn-delete').addEventListener('click', () => openDeleteModal(reg));
+
+      return card;
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '-';
+      const date = new Date(dateStr);
+      return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function updateStats() {
+      document.getElementById('stat-total').textContent = regulations.length;
+      document.getElementById('stat-perda').textContent = regulations.filter(r => r.type === 'perda').length;
+      document.getElementById('stat-perbup').textContent = regulations.filter(r => r.type === 'perbup').length;
+      document.getElementById('stat-berlaku').textContent = regulations.filter(r => r.status === 'berlaku').length;
+    }
+
+    // Modal functions
+    function openAddModal() {
+      if (regulations.length >= 999) {
+        document.getElementById('limit-warning').classList.remove('hidden');
+        setTimeout(() => document.getElementById('limit-warning').classList.add('hidden'), 3000);
+        return;
+      }
+      document.getElementById('modal-title').textContent = 'Tambah Peraturan Baru';
+      document.getElementById('edit-id').value = '';
+      form.reset();
+      document.getElementById('input-status').value = 'berlaku';
+      modal.classList.remove('hidden');
+    }
+
+    function openEditModal(reg) {
+      document.getElementById('modal-title').textContent = 'Edit Peraturan';
+      document.getElementById('edit-id').value = reg.__backendId;
+      document.getElementById('input-type').value = reg.type || '';
+      document.getElementById('input-nomor').value = reg.nomor || '';
+      document.getElementById('input-tahun').value = reg.tahun || '';
+      document.getElementById('input-judul').value = reg.judul || '';
+      document.getElementById('input-tentang').value = reg.tentang || '';
+      document.getElementById('input-tanggal').value = reg.tanggal_ditetapkan || '';
+      document.getElementById('input-status').value = reg.status || 'berlaku';
+      document.getElementById('input-gdrive').value = reg.link_gdrive || '';
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      form.reset();
+    }
+
+    function openDeleteModal(reg) {
+      deleteTarget = reg;
+      document.getElementById('delete-message').textContent = 
+        `${reg.type === 'perda' ? 'Perda' : 'Perbup'} Nomor ${reg.nomor} Tahun ${reg.tahun} akan dihapus secara permanen.`;
+      deleteModal.classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      deleteModal.classList.add('hidden');
+      deleteTarget = null;
+    }
+
+    // Form submission
+    async function handleSubmit(e) {
+      e.preventDefault();
+      if (isSubmitting) return;
+
+      const editId = document.getElementById('edit-id').value;
+      const data = {
+        type: document.getElementById('input-type').value,
+        nomor: document.getElementById('input-nomor').value,
+        tahun: document.getElementById('input-tahun').value,
+        judul: document.getElementById('input-judul').value,
+        tentang: document.getElementById('input-tentang').value,
+        tanggal_ditetapkan: document.getElementById('input-tanggal').value,
+        status: document.getElementById('input-status').value,
+        link_gdrive: document.getElementById('input-gdrive').value
+      };
+
+      isSubmitting = true;
+      const submitBtn = document.getElementById('btn-submit');
+      submitBtn.textContent = 'Menyimpan...';
+      submitBtn.disabled = true;
+
+      try {
+        let result;
+        if (editId) {
+          const existing = regulations.find(r => r.__backendId === editId);
+          if (existing) {
+            result = await window.dataSdk.update({ ...existing, ...data });
+          }
+        } else {
+          if (regulations.length >= 999) {
+            showToast('Batas maksimum tercapai!', '⚠️');
+            return;
+          }
+          data.id = Date.now().toString();
+          data.created_at = new Date().toISOString();
+          result = await window.dataSdk.create(data);
+        }
+
+        if (result && result.isOk) {
+          showToast(editId ? 'Peraturan berhasil diperbarui' : 'Peraturan berhasil ditambahkan', '✅');
+          closeModal();
+        } else {
+          showToast('Gagal menyimpan data', '❌');
+        }
+      } catch (err) {
+        showToast('Terjadi kesalahan', '❌');
+      } finally {
+        isSubmitting = false;
+        submitBtn.textContent = 'Simpan';
+        submitBtn.disabled = false;
+      }
+    }
+
+    async function handleDelete() {
+      if (!deleteTarget || isSubmitting) return;
+
+      isSubmitting = true;
+      const confirmBtn = document.getElementById('btn-confirm-delete');
+      confirmBtn.textContent = 'Menghapus...';
+      confirmBtn.disabled = true;
+
+      try {
+        const result = await window.dataSdk.delete(deleteTarget);
+        if (result && result.isOk) {
+          showToast('Peraturan berhasil dihapus', '✅');
+          closeDeleteModal();
+        } else {
+          showToast('Gagal menghapus data', '❌');
+        }
+      } catch (err) {
+        showToast('Terjadi kesalahan', '❌');
+      } finally {
+        isSubmitting = false;
+        confirmBtn.textContent = 'Hapus';
+        confirmBtn.disabled = false;
+      }
+    }
+
+    function showToast(message, icon = '✅') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    // Event listeners
+    document.getElementById('btn-add').addEventListener('click', openAddModal);
+    document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+    document.getElementById('btn-cancel').addEventListener('click', closeModal);
+    document.getElementById('modal-backdrop').addEventListener('click', closeModal);
+    document.getElementById('delete-modal-backdrop').addEventListener('click', closeDeleteModal);
+    document.getElementById('btn-cancel-delete').addEventListener('click', closeDeleteModal);
+    document.getElementById('btn-confirm-delete').addEventListener('click', handleDelete);
+    form.addEventListener('submit', handleSubmit);
+
+    searchInput.addEventListener('input', renderRegulations);
+    filterType.addEventListener('change', renderRegulations);
+    filterStatus.addEventListener('change', renderRegulations);
+
+    // Initialize
+    initElementSdk();
+    initDataSdk();
+    applyConfig();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bb0c064723e514a',t:'MTc2NzkyODMzMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
